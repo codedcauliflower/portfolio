@@ -275,16 +275,19 @@ function Avatar({ src, alt }: { src: string; alt: string }) {
     let glitching = false
     let glitchTimer: ReturnType<typeof setTimeout>
 
+    const INSET = 250
     const onMouseMove = (e: MouseEvent) => {
       const mx = (e.clientX / window.innerWidth  - 0.5) * 2
       const my = (e.clientY / window.innerHeight - 0.5) * 2
       targetTY = mx * 12
       targetTX = -my * 7
 
-      // Aura follows cursor within the element
+      // Aura div is expanded by INSET on all sides, so correct the % accordingly
       const rect = outer.getBoundingClientRect()
-      targetAX = ((e.clientX - rect.left) / rect.width)  * 100
-      targetAY = ((e.clientY - rect.top)  / rect.height) * 100
+      const auraW = rect.width  + INSET * 2
+      const auraH = rect.height + INSET * 2
+      targetAX = ((e.clientX - rect.left + INSET) / auraW) * 100
+      targetAY = ((e.clientY - rect.top  + INSET) / auraH) * 100
     }
 
     const onScroll = () => {
@@ -331,10 +334,10 @@ function Avatar({ src, alt }: { src: string; alt: string }) {
       // Aura lerp
       currentAX += (targetAX - currentAX) * 0.05
       currentAY += (targetAY - currentAY) * 0.05
-      aura.style.background = `radial-gradient(ellipse 55% 45% at ${currentAX}% ${currentAY}%,
-        rgba(121,101,193,0.38) 0%,
-        rgba(72,58,160,0.18)  40%,
-        transparent           75%)`
+      aura.style.background = `radial-gradient(ellipse 30% 25% at ${currentAX}% ${currentAY}%,
+        rgba(121,101,193,0.28) 0%,
+        rgba(121,101,193,0.08) 45%,
+        transparent            70%)`
 
       raf = requestAnimationFrame(tick)
     }
@@ -368,9 +371,8 @@ function Avatar({ src, alt }: { src: string; alt: string }) {
         ref={auraRef}
         style={{
           position: "absolute",
-          inset: "-30px",
-          borderRadius: "50%",
-          background: "radial-gradient(ellipse 55% 45% at 50% 50%, rgba(121,101,193,0.35) 0%, transparent 70%)",
+          inset: "-250px",
+          background: "radial-gradient(ellipse 35% 30% at 50% 50%, rgba(121,101,193,0.28) 0%, rgba(121,101,193,0.08) 45%, transparent 70%)",
           animation: "aura-pulse 3s ease-in-out infinite",
           pointerEvents: "none",
           zIndex: 0,
