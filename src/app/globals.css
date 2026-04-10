@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg: #2C2C2C;
+  --color-purple-dark: #483AA0;
+  --color-purple-mid: #7965C1;
+  --color-gold: #E3D095;
+
+  --font-display: var(--font-bebas-neue);
+  --font-body: var(--font-barlow-condensed);
+  --font-mono: var(--font-space-mono);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Reset ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #2C2C2C;
+  color: #ffffff;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+* {
+  cursor: none !important;
+}
+
+::selection {
+  background-color: #E3D095;
+  color: #2C2C2C;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ─── Grain overlay ──────────────────────────────────── */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  animation: grain-shift 0.4s steps(1) infinite;
+}
+
+@keyframes grain-shift {
+  0%   { transform: translate(0%,   0%);  }
+  10%  { transform: translate(-2%,  -3%); }
+  20%  { transform: translate(3%,    2%); }
+  30%  { transform: translate(-1%,   4%); }
+  40%  { transform: translate(4%,   -1%); }
+  50%  { transform: translate(-3%,   1%); }
+  60%  { transform: translate(2%,    3%); }
+  70%  { transform: translate(-4%,  -2%); }
+  80%  { transform: translate(1%,   -4%); }
+  90%  { transform: translate(-2%,   2%); }
+  100% { transform: translate(3%,   -3%); }
+}
+
+/* ─── Entrance animations ────────────────────────────── */
+@keyframes reveal-up {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.reveal-line {
+  animation: reveal-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-fade {
+  animation: fade-in 1s ease both;
+}
+
+.delay-1 { animation-delay: 0.12s; }
+.delay-2 { animation-delay: 0.35s; }
+.delay-3 { animation-delay: 0.5s;  }
+
+@keyframes nav-slide-in {
+  from { transform: translateY(-110%); }
+  to   { transform: translateY(0); }
+}
+
+/* ─── Avatar effects ─────────────────────────────────── */
+@keyframes avatar-float {
+  0%, 100% { transform: translateY(0px);  }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes aura-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1);    }
+  50%       { opacity: 1;   transform: scale(1.08); }
+}
+
+@keyframes particle-float {
+  0%   { opacity: 0;    transform: translateY(0px)   scale(1);   }
+  20%  { opacity: 0.85; }
+  80%  { opacity: 0.85; }
+  100% { opacity: 0;    transform: translateY(-40px) scale(0.6); }
 }
